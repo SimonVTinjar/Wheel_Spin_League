@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Wheel Spinner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="page">
+    <aside class="sidebar">
+        <h2>🎡 Wheel Items</h2>
+
+        <p id="countText">Loading...</p>
+
+        <ul id="itemList"></ul>
+
+        <button id="openAddPopupButton" class="plus-button">+</button>
+
+        <button id="resetButton" class="gray-button full-width-button">
+            Reset Wheel
+        </button>
+    </aside>
+
+    <main class="main-area">
+        <h1>Wheel Spinner</h1>
+        <p class="subtitle">Click the wheel and let fate decide</p>
+
+        <div class="wheel-wrapper">
+            <div class="pointer"></div>
+            <canvas id="wheelCanvas" width="560" height="560"></canvas>
+        </div>
+    </main>
+</div>
+
+<!-- RESULT POPUP -->
+<div id="popupOverlay" class="popup-overlay hidden">
+    <div class="popup-card">
+        <button id="closePopupButton" class="close-button">×</button>
+
+        <div class="confetti">🎉</div>
+
+        <h2>Result!</h2>
+        <h1 id="popupResultText"></h1>
+
+        <img id="popupResultImage" class="hidden clickable-image" src="" alt="Result image">
+
+        <div id="popupNoImageBox" class="no-image hidden">
+            No image
+        </div>
+
+        <div class="popup-buttons">
+            <button id="spinAgainButton">Spin Again</button>
+            <button id="removeButton" class="red-button">Remove from Wheel</button>
+        </div>
+    </div>
+</div>
+
+<!-- ADD ITEM POPUP -->
+<div id="addPopupOverlay" class="popup-overlay hidden">
+    <div class="popup-card small-popup">
+        <button id="closeAddPopupButton" class="close-button">×</button>
+
+        <h2>Add New Item</h2>
+
+        <input id="nameInput" class="popup-input" type="text" placeholder="Name">
+
+        <input id="imageInput" class="popup-input" type="text" placeholder="Optional image, example: image.png">
+
+        <button id="addButton" class="add-submit-button">
+            Add Item
+        </button>
+    </div>
+</div>
+
+<!-- IMAGE ZOOM POPUP -->
+<div id="imageZoomOverlay" class="image-zoom-overlay hidden">
+    <button id="closeImageZoomButton" class="image-zoom-close">×</button>
+    <img id="zoomedImage" src="" alt="Large preview">
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
